@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>価格監視・自動アラート</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>価格監視・自動アラート</h1>
+  <p class="sub">楽天市場の商品を登録すると、定期的に価格をチェックして値下がり時にメール通知します。</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>商品を登録</h2>
+    <form id="register-form">
+      <label>
+        検索キーワード
+        <input type="text" id="keyword" placeholder="例: ワイヤレスイヤホン" required>
+      </label>
+      <label>
+        目標価格(円・任意)
+        <input type="number" id="target-price" min="0" placeholder="この価格以下で通知">
+      </label>
+      <button type="submit">登録する</button>
+    </form>
+    <p id="register-message" class="message"></p>
+  </section>
+
+  <section class="card">
+    <h2>監視中の商品</h2>
+    <div id="product-list" class="product-list"></div>
+  </section>
+
+  <section class="card" id="history-section" hidden>
+    <h2 id="history-title">価格推移</h2>
+    <canvas id="history-chart" height="100"></canvas>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
